@@ -1,0 +1,1773 @@
+:root{
+    --color-background: #0E0010;
+    --color-degrade: linear-gradient(90deg, #A10EBC, #9007A9);/* degrade */
+    --color-secundary-tittle: #BA50D4; /* cor do titulo */
+    --color-primary: #F6F5F5; /* cor dos texto branco */
+    --color-text-2: #140116; /* cor de texto quando tiver no branco */
+    --color-sub-color: #B2B2B2; /* cor de diferença subpor o branco */
+    --color-background-box: #E9E9E9; /* cor caixa branca de coisas */
+    --color-background-box-dark: #17121E; /* caixa mais escura e separação no fundo  */
+    --gradient-button:linear-gradient(90deg, #006A1C, #00D037);
+    --gradient-main: linear-gradient(90deg, #A10EBC, #9007A9);
+    --font-main: 'Lato', sans-serif;
+    --color-text-muted: #cccccc;
+    --color-box-claro: #1E1827;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-family: var(--font-main);
+    text-align: center;
+    overflow-x: hidden; 
+}
+
+.container {
+    max-width: 1120px; /* Largura máxima do conteúdo */
+    margin: 0 auto; /* Centraliza o container */
+    padding: 0 20px; /* Adiciona um respiro nas laterais em telas menores */
+}
+
+/* =============================================== */
+/* ====== ESTILOS DA SEÇÃO 1: hero ======= */
+/* =============================================== */
+
+.hero {
+    background-image: url('../assets/image/background-hero.svg');    /* Outros lugares que precisam ser corrigidos */
+    .comparison-card.negative .comparison-list li::before {
+        -webkit-mask-image: url('../assets/icons/errado.svg');
+        mask-image: url('../assets/icons/errado.svg');
+    }
+    
+    .approach-grid p::before {
+        -webkit-mask-image: url('../assets/icons/check.svg');
+        mask-image: url('../assets/icons/check.svg');
+    }
+    background-color: var(--color-background);   
+    background-size: cover;          /* Cobre toda a área da seção */
+    background-position: center top; /* Alinha o SVG no centro horizontal e no topo vertical */
+    background-repeat: no-repeat;    /* Garante que o gradiente não se repita */
+    padding: 200px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.hero-logo{
+    width: 120px; /* Ajuste a largura conforme necessário */
+    height: auto; /* Mantém a proporção da imagem */
+    margin-bottom: 20px; /* Espaçamento inferior */
+}
+
+.hero-title {
+    font-size: 64px;
+    font-weight: 900;
+    max-width: 1222px;
+    margin-bottom: 15px; /* Evita que o título fique muito largo */
+    line-height: 1.1;
+}
+
+.highlight-roxo{
+    color: var(--color-secundary-tittle);
+}
+
+.hero-subtitle {
+    font-size: 40px;
+    color: var(--color-primary);
+    font-weight: 400;
+    max-width: 1222px;
+    margin-bottom: 15px;
+}
+
+.bold-color {
+    color: var(--color-secundary-tittle);
+    font-weight: 700;
+}
+
+.hero-text {
+    font-size: 24px;
+    font-size: 300;
+    color: var(--color-text-muted);
+    line-height: 1.3; /* Melhora a legibilidade */
+    max-width: 1222px;
+}
+
+.cta-button {
+    display: inline-block; /* Permite aplicar padding e margin */
+    background-image: var(--gradient-button);
+    color: var(--color-primary);
+    font-size: 18px;
+    font-weight: 400;
+    text-decoration: none; /* Remove o sublinhado do link */
+    padding: 16px 48px;
+    border-radius: 50px; /* Deixa o botão arredondado */
+    margin-top: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animação suave */
+
+}
+
+.cta-button:hover {
+    transform: scale(1.05); /* Efeito de zoom ao passar o mouse */
+    box-shadow:0 0 30px rgba(87, 248, 66, 0.5); /* Efeito de brilho */
+}
+
+.hero-text-button {
+    font-size: 12px;
+    color: var(--color-sub-color);
+    margin-top: 16px;
+}
+
+
+.text-gradient {
+    background-image: var(--gradient-main);
+    
+    -webkit-background-clip: text; 
+    background-clip: text;
+
+    color: transparent;
+}
+.text-gradient-bold {
+    background-image: var(--gradient-main);
+    
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    color: transparent;
+    font-weight: 700;
+}
+
+
+
+/* =============================================== */
+/* ====== ESTILOS DO SEPARADOR ANIMADO (TICKER) ==== */
+/* =============================================== */
+
+.logo-ticker {
+    background-color: var(--color-primary); /* Cor de fundo da faixa */
+    padding: 24px 0;
+    overflow: hidden; /* A MÁGICA: Esconde o conteúdo que sai das bordas */
+    position: relative;
+    width: 100%;
+
+}
+
+.logo-ticker::before,
+.logo-ticker::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 100px; /* Largura do efeito de fade */
+    height: 100%;
+    z-index: 2;
+}
+
+/* Efeito de fade na esquerda */
+.logo-ticker::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-primary) 0%, transparent 100%);
+}
+
+/* Efeito de fade na direita */
+.logo-ticker::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-primary) 0%, transparent 100%);
+}
+
+
+.ticker-track {
+    display: flex; /* Alinha os logos lado a lado */
+    gap: 70px; /* Espaço entre cada logo */
+    
+    /* Largura total do trilho = (largura_logo + gap) * quantidade_total_logos */
+    /* Este cálculo é apenas uma referência, o flexbox cuidará disso */
+    width: fit-content; 
+
+    /* Aplica a animação que vamos criar */
+    animation: scrollAnimation 35s linear infinite;
+}
+
+/* =============================================== */
+/* ========= A ANIMAÇÃO EM SI (KEYFRAMES) ========== */
+/* =============================================== */
+
+@keyframes scrollAnimation {
+    /* Ponto de partida: o trilho está na posição inicial */
+    from {
+        transform: translateX(0);
+    }
+    
+    /* Ponto final: o trilho se moveu para a esquerda pela metade do seu comprimento total */
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+
+/* =============================================== */
+/* ======== ESTILOS DA SEÇÃO DE FORMULÁRIO ========= */
+/* =============================================== */
+
+.form-section {
+    padding: 80px 0;
+    background-color: var(--color-background); /* Um fundo escuro um pouco diferente para a seção */
+}
+
+.form-container {
+    max-width: 700px;
+    
+    margin: 0 auto;
+    background: var(--color-background-box-dark); /* Fundo principal do card do formulário */
+    padding: 50px;
+    border-radius: 30px;
+    border: 1px solid var(--color-secundary-tittle);
+    box-shadow: 0 10px 80px rgba(245, 15, 188, 0.082);
+    text-align: center; /* Centraliza os títulos */
+}
+
+.form-title {
+    color: var(--color-primary);
+    font-size: 32px;
+    margin-bottom: 30px;
+    font-weight:400;
+}
+
+
+/* --- Campos do Formulário --- */
+.form-container label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    font-weight:600;
+    color: var(--color-primary);
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background-color:var(--color-background-box);
+    border: 1px solid #202020;
+    border-radius: 8px;
+    color: var(--color-background);
+    font-size: 16px;
+    font-family: var(--font-main);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Estilo para o placeholder do select */
+.form-container select:required:invalid {
+    color: #777c81;
+}
+.form-container option {
+    background-color: #1a0f2b;
+    color: var(--color-primary);
+}
+
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px rgba(241, 1, 221, 0.5); /* Sombra roxa com opacidade */
+}
+
+/* --- Botão de Envio --- */
+.submit-button-container {
+    text-align: center;
+    margin-top: 5px;       
+}
+
+
+
+
+/* =============================================== */
+/* ====== ESTILOS DA SEÇÃO 2: PROBLEMA ============= */
+/* =============================================== */
+
+problem-section {
+    padding: 100px 0;
+    position: relative; 
+}
+
+.problem-layout {
+    /* 1. Definimos esta div como a "área de jogo" para o posicionamento absoluto. */
+    position: relative; 
+    min-height: 500px; /* Damos uma altura mínima para garantir que o conteúdo caiba */
+    display: flex; /* Ainda usamos flex para alinhar o conteúdo de texto verticalmente */
+    align-items: center;
+    margin-top: 50px;
+}
+
+/* --- Coluna da Imagem (Agora um elemento flutuante) --- */
+.problem-image {
+    /* 2. "Liberamos" a imagem do fluxo normal da página */
+    position: absolute;
+    z-index: 1; /* Camada 1: Ficará no fundo */
+    
+    /* 3. Posicionamos e aumentamos a imagem */
+    top: 50%; /* Centraliza verticalmente */
+    left: -15%; /* Empurra 10% para fora da tela à esquerda */
+    transform: translateY(-50%); /* Ajuste fino para centralização vertical perfeita */
+    
+    width: 100%; /* AGORA PODEMOS AUMENTAR A IMAGEM! */
+    max-width: 800px; /* Um limite para não ficar gigante em telas enormes */
+    
+    animation: floatAnimation 6s ease-in-out infinite;
+    
+
+}
+
+.problem-image img {
+    width: 100%;
+    height: auto;
+}
+
+/* --- Coluna do Conteúdo (Ficará por cima) --- */
+.problem-content {
+    position: relative; /* Necessário para que o z-index funcione corretamente */
+    z-index: 2; /* Camada 2: Ficará na frente da imagem */
+    
+    /* 4. Criamos um espaço seguro para o texto, empurrando-o para a direita */
+    width: 62%; /* Ocupa 60% da largura do container */
+    margin-left: auto; /* Alinha o bloco de texto à direita */
+
+    /* O resto dos estilos de texto permanece o mesmo */
+    text-align: left;
+    padding: 50px; /* Adiciona um respiro interno */
+}
+
+/* O resto dos estilos para .section-title, p, .statistic, etc., continuam iguais */
+.section-title {
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--color-primary);
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.problem-content p {
+    font-size: 18px;
+    color: var(--color-primary);
+    line-height: 1.3;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.section-divider{
+    width: 80%;
+    height: 1px;
+    background-color: var(--color-secundary-tittle);
+    margin: 20px auto ;
+    border-radius: 1px;
+}
+
+/* =============================================== */
+/* ====== ESTILOS DA SEÇÃO 3: ESTUDO DE CASO ======= */
+/* =============================================== */
+
+.case-study-section {
+    padding: 50px 0;
+    position: relative;
+    text-align: center; /* Centraliza os textos de introdução */
+}
+
+.case-study-section .section-subtitle {
+    font-size: 20px;
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.case-study-section p {
+    max-width: 800px; /* Limita a largura dos parágrafos */
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 24px;
+    line-height: 1.4;
+    color: var(--color-sub-color);
+}
+
+.text-h4 {
+    font-size: 18px;
+    color: var(--color-primary);
+    margin-bottom: 2px;
+    font-weight: 600;
+}
+
+.numbers-box {
+    background-color: var(--color-background-box-dark); /* Tom de roxo escuro */
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid var(--color-secundary-tittle);
+    margin: 20px auto;
+    max-width: 700px;
+}
+
+
+.numbers-box ul {
+    padding: 0;
+    display: flex; /* Coloca os itens lado a lado */
+    justify-content: center;
+    gap: 20px 50px;
+    flex-wrap: wrap; /* Permite quebrar linha em telas menores */
+    text-align: center;
+}
+
+.numbers-box ul li {
+    font-size: 16px;
+    color: var(--color-sub-color);
+}
+
+.quote {
+    font-size: 20px;
+    font-style: italic;
+    color: var(--color-sub-color);
+    max-width: 700px;
+    margin-top: 40px;
+    border-left: 2px solid var(--color-primary);
+    padding-left: 20px;
+    text-align: left;
+}
+
+.central-highlight {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    background-image: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Adicione esta linha */
+    background-clip: text;
+    color: transparent;
+    display: inline-block; 
+}
+
+
+/* --- Layout de Duas Colunas --- */
+.two-columns-layout {
+    display: flex;
+    gap: 20px;
+    text-align: left; /* Alinha o texto dos cards à esquerda */
+    align-items: flex-start; /* Alinha os cards pelo topo */
+}
+
+.info-card {
+    background-color:var(--color-background-box-dark);
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid var(--color-secundary-tittle);
+    flex: 1; /* Faz com que ambas as colunas ocupem o mesmo espaço */
+    text-align: center;
+}
+
+.card-title {
+    font-weight: 600;
+    background-image: var(--gradient-main);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Adicione esta linha */
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 20px;  
+    
+}
+
+.info-card h4 {
+    color: var(--color-primary);
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+.info-card ul {
+    list-style-position: inside; /* Posição da bolinha */
+    padding-left: 0;
+}
+
+.info-card ul li {
+    color: var(--color-sub-color);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.results-box {
+    background-color:#1c1625; /* Fundo verde sutil */
+    border: 1px solid #2c2338;
+    border-radius: 16px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.results-box h4 {
+    color: var(--color-primary); /* Texto verde */
+}
+.results-box ul li {
+    color: var(--color-sub-color); /* Texto branco para contraste */
+}
+
+
+/* =============================================== */
+/* ====== ESTILOS DA SEÇÃO 4: SINTOMAS ============= */
+/* =============================================== */
+
+.symptoms-section {
+    padding: 100px 0;
+    position: relative;
+    background-color: var(--color-background-box-dark); /* Usando sua cor de fundo base */
+}
+
+.symptoms-section .section-title {
+    color: var(--color-primary); /* Usando sua cor de texto branco */
+    margin-bottom: 60px;
+}
+
+.symptoms-grid {
+    display: grid;
+    /* Cria um grid de 3 colunas iguais. Em telas menores, vamos ajustar isso. */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px; /* Espaço entre os cards */
+    margin-bottom: 80px;
+}
+
+.symptom-card {
+    background-color: var(--color-box-claro); /* Usando sua cor de caixa escura */
+    border: 1px solid rgba(186, 80, 212, 0.2); /* Borda sutil usando seu tom de roxo */
+    padding: 32px;
+    border-radius: 16px;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.symptom-card:hover {
+    transform: translateY(-10px); /* Efeito de elevação ao passar o mouse */
+    border-color: var(--color-secundary-tittle); /* Borda fica mais viva no hover */
+    box-shadow: 0 10px 30px rgba(186, 80, 212, 0.2); /* Sombra suave para destaque */
+    scale: 1.02; /* Leve aumento de tamanho */
+}
+
+.symptom-icon img {
+    background-image: var(--gradient-main);
+    color: var(--color-secundary-tittle); /* Cor roxa para o ícone */
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 50px;
+}
+
+.symptom-title {
+    color: var(--color-primary); /* Texto branco para o título do card */
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.symptom-card p {
+    color: var(--color-sub-color); /* Sua cor de texto secundário/cinza */
+    line-height: 1.6;
+    margin: 0; /* Remove margens extras do parágrafo */
+    font-size: 16px;
+}
+
+/* =============================================== */
+/* ====== ESTILOS DA SUB-SEÇÃO 5: METODOLOGIA ====== */
+/* =============================================== */
+
+.methodology-container {
+    margin-top: 80px; /* Cria um espaço vertical grande entre os sintomas e a metodologia */
+    text-align: center;
+}
+
+.methodology-container .section-title {
+    color: var(--color-primary); /* Texto branco */
+    margin-bottom: 40px;
+}
+
+.methodology-steps {
+    display: flex; /* Usaremos Flexbox aqui para variar */
+    gap: 32px;
+    align-items: stretch; /* Garante que os cards tenham a mesma altura */
+}
+
+.method-step-card {
+    flex: 1; /* Cada card ocupa uma parte igual do espaço */
+    background-color: var(--color-background-box); /* Usando sua cor de caixa branca/clara */
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column; /* Organiza o conteúdo do card verticalmente */
+}
+
+.method-step-title {
+    color: var(--color-secundary-tittle); /* Sua cor de texto para fundos claros */
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.method-step-description {
+    color:var(--color-box-claro); /* Um cinza escuro para a descrição */
+    font-size: 18px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.method-step-details {
+    
+    padding-left: 7px;
+}
+
+.method-step-details li {
+    color: rgb(87, 87, 87); /* Sua cor de texto para fundos claros */
+    margin-bottom: 12px;
+    padding-left: 2px;
+    position: relative;
+    font-size: 16px;
+}
+
+
+/* --- Botão CTA --- */
+.cta-container {
+    margin-top: 50px;
+}
+
+/* Precisamos garantir que o botão CTA tenha o estilo correto aqui */
+.cta-container .cta-button {
+    background-image: var(--gradient-button); /* Usando seu gradiente de botão */
+    color: var(--color-primary); /* Texto branco */
+    border: none;
+    padding: 16px 48px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-container .cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 208, 55, 0.5); /* Sombra baseada no seu gradiente verde */
+}
+
+
+/* =============================================== */
+/* ====== ESTILOS DA SEÇÃO 6: COMPARAÇÃO =========== */
+/* =============================================== */
+
+.comparison-section {
+    padding: 100px 0;
+    position: relative;
+    background-color: var(--color-background);
+}
+
+.comparison-section .section-title {
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.comparison-section .highlight-title {
+    color: var(--color-secundary-tittle); /* Sua cor de título roxo */
+}
+
+/* --- Grid de Comparação --- */
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas de tamanho igual */
+    gap: 20px;
+}
+
+.comparison-card {
+    padding: 30px;
+    border-radius: 16px;
+    text-align: left;
+    
+}
+
+.comparison-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.comparison-list {
+    list-style: none;
+    padding: 0;
+}
+
+.comparison-list li {
+    padding-left: 30px;
+    position: relative;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* Card Escuro (Negativo) */
+.comparison-card.negative {
+    background-color: var(--color-background-box-dark); /* Sua cor de caixa escura */
+    
+}
+.comparison-card.negative .comparison-title {
+    color: var(--color-secundary-tittle); /* Texto branco */
+}
+.comparison-card.negative .comparison-list li {
+    color: var(--color-sub-color); /* Sua cor de texto cinza */
+}
+.comparison-card.negative .comparison-list li::before {
+    content: ''; /* O conteúdo fica vazio, criamos apenas a "caixa" */
+    position: absolute;
+    left: 0;
+    top: 0px; /* Ajuste fino da posição vertical */
+    width: 25px;  /* Largura do ícone */
+    height: 25px; /* Altura do ícone */
+
+    /* A MÁGICA: */
+    background-color: var(--color-secundary-tittle); /* A cor que o ícone terá */
+    -webkit-mask-image: url('../assets/icons/errado.svg'); /* O arquivo SVG usado como estêncil */
+    mask-image: url('../assets/icons/errado.svg');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+/* Card Claro (Positivo) */
+.comparison-card.positive {
+    background-color: var(--color-background-box); /* Sua cor de caixa clara */
+}
+.comparison-card.positive .comparison-title {
+    color: var(--color-text-2); /* Sua cor de texto para fundos claros */
+}
+.comparison-card.positive .comparison-list li {
+    color: #333; /* Um cinza escuro para melhor leitura */
+    font-weight: 500;
+}
+.comparison-card.positive .comparison-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0px;
+    width: 25px;
+    height: 25px;
+    
+    background-color: var(--color-secundary-tittle); /* Cor verde para o ícone de check */
+    -webkit-mask-image: url('../assets/icons/check.svg');
+    mask-image: url('../assets/icons/check.svg');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+
+/* --- Box de Abordagem Única --- */
+.unique-approach-box {
+    background-color: var(--color-background-box-dark); /* Fundo escuro */
+    border: 1px solid var(--color-secundary-tittle); /* Borda roxa */
+    padding: 40px;
+    border-radius: 16px;
+    margin-top: 20px;
+}
+
+.unique-approach-title {
+    color: var(--color-secundary-tittle);
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.approach-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas */
+    gap: 24px 30px; /* 24px de espaço vertical, 40px horizontal */
+}
+
+.approach-grid p {
+    color: var(--color-sub-color);
+    padding-left: 38px;
+    position: relative;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.approach-grid p::before {
+     content: '';
+    position: absolute;
+    left: 0;
+    top: 0px;
+    width: 35px;
+    height: 35px;
+    
+    background-color:var(--color-secundary-tittle); /* Cor verde para o ícone de check */
+    -webkit-mask-image: url('../assets/icons/check.svg');
+    mask-image: url('../assets/icons/check.svg');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+/* =============================================== */
+/* ====== ESTILOS DA SEÇÃO 7: METODOLOGIA STICKY v3 (CORRIGIDO) === */
+/* =============================================== */
+
+.methodology-section-v3 {
+    padding: 100px 0;
+    background-color: var(--color-background);
+}
+
+.sticky-container {
+    display: flex;
+    gap: 60px;
+}
+
+/* Coluna do Título Fixo */
+.sticky-title-column {
+    flex: 1;
+    /* CORREÇÃO 1: Removida a linha "height: 100vh;". */
+    /* Agora esta coluna vai esticar para ter a mesma altura da coluna dos cards, */
+    /* permitindo que o título fique "sticky" por todo o percurso. */
+}
+.sticky-title {
+    position: sticky;
+    top: 150px;
+    color: var(--color-primary);    
+    font-size: 55px;
+    text-align: left;
+}
+
+/* Coluna dos Cards que Rolam e Empilham */
+.sticky-cards-column {
+    flex: 2;
+}
+
+.sticky-card-v3 {
+    position: sticky;
+    border-radius: 24px;
+    padding: 40px;
+    margin-bottom: 32px;
+    border: 1px solid rgba(186, 80, 212, 0.2);
+    background-color: var(--color-background-box-dark);
+    transition: border-color 0.3s ease;
+    
+    /* CORREÇÃO 2: Adicionado o Flexbox aqui, no elemento pai (o card). */
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.sticky-card-v3:hover {
+    border-color: var(--color-secundary-tittle);
+}
+
+/* A lógica de empilhamento permanece a mesma e está correta */
+.sticky-card-v3:nth-child(1) { top: 150px; z-index: 1; }
+.sticky-card-v3:nth-child(2) { top: 160px; z-index: 2; }
+.sticky-card-v3:nth-child(3) { top: 170px; z-index: 3; }
+.sticky-card-v3:nth-child(4) { top: 180px; z-index: 4; }
+
+/* Estilos internos do card (ajustados para a estrutura correta) */
+.sticky-card-v3 .card-icon { 
+    flex-shrink: 0; 
+    background-color: var(--color-box-claro); 
+    width: 120px; height: 120px; 
+    border-radius: 16px; 
+    display: flex; align-items: center; justify-content: center; 
+}
+.sticky-card-v3 .card-icon img { width: 70px; height: 70px; }
+.sticky-card-v3 .card-step { color: var(--color-sub-color); font-weight: 400; margin-bottom: 8px; display: block; }
+.sticky-card-v3 .card-title { color: var(--color-primary); font-size: 32px; margin-bottom: 16px; }
+.sticky-card-v3 .card-content p { color: var(--color-sub-color); line-height: 1.5; margin-bottom: 24px; }
+.sticky-card-v3 .card-result { background-color: rgba(255, 255, 255, 0.05); padding: 16px; border-radius: 8px; font-size: 16px; color: var(--color-sub-color); border-left: 3px solid var(--color-secundary-tittle); }
+.sticky-card-v3 .card-result strong { color: var(--color-primary); }
+
+
+/* parte do foco */
+.sticky-card-v3 {
+    position: sticky;
+    border-radius: 24px;
+    padding: 50px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(186, 80, 212, 0.2);
+    background-color: var(--color-background-box-dark);
+    display: flex;
+    gap: 40px;
+    align-items: center;
+
+    /* A NOVA MÁGICA DE ESTILO */
+    filter: blur(4px); /* Estado inicial: todos os cards começam desfocados */
+    opacity: 0.8;
+    transform: scale(0.99); /* Começam um pouco menores */
+    transition: filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease;
+}
+
+/* A CLASSE DE FOCO QUE O JAVASCRIPT VAI APLICAR */
+.sticky-card-v3.is-in-focus {
+    filter: blur(0); /* Remove o desfoque */
+    opacity: 1;
+    transform: scale(1); /* Volta ao tamanho normal */
+    border-color: var(--color-secundary-tittle);
+}
+
+/* ... (a lógica de empilhamento :nth-child com 'top' e 'z-index' continua a mesma) ... */
+.sticky-card-v3:nth-child(2) { top: 150px; z-index: 1; }
+.sticky-card-v3:nth-child(4) { top: 160px; z-index: 2; }
+.sticky-card-v3:nth-child(6) { top: 170px; z-index: 3; }
+.sticky-card-v3:nth-child(8) { top: 180px; z-index: 4; }
+
+/* O Gatilho precisa ser invisível mas ocupar espaço para ser detectado */
+.card-trigger {
+    /* Altura que o gatilho ocupa. Uma margem grande ajuda na detecção */
+    height: 200px; 
+    margin-bottom: -200px; /* Anula a altura para não criar espaço extra visível */
+}
+
+
+
+
+
+/* =============================================== */
+/* ====== ESTILOS DA SEÇÃO 8: EXPECTATIVAS ========= */
+/* =============================================== */
+
+.expectations-section {
+    padding: 110px 0;
+    position: relative;
+}
+
+.expectations-section .section-title {
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 40px;
+   
+}
+
+.expectations-grid {
+    display: grid;
+    /* Define uma grade com duas colunas de tamanho igual */
+    grid-template-columns: 1fr 1fr;
+    gap: 20px; /* Espaço entre os cards */
+}
+
+.expectation-card {
+    background-color: var(--color-background-box-dark);
+    border: 1px solid rgba(204, 94, 231, 0.2);
+    padding: 25px;
+    border-radius: 16px;
+    height: 100%; /* Garante que os cards na mesma linha tenham a mesma altura */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+:hover.expectation-card {
+    transform: translateY(-5px); /* Efeito de elevação ao passar o mouse */
+    border-color: var(--color-secundary-tittle); /* Borda fica mais viva no hover */
+    box-shadow: 0 10px 30px rgba(186, 80, 212, 0.2); /* Sombra suave para destaque */
+     scale: 1.02;
+   
+}
+
+.expectation-card p {
+    color: var(--color-sub-color);
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 0;
+    max-width: 500px; /* Limita a largura do texto dentro do card */
+}
+
+/* A MÁGICA PARA O ÚLTIMO CARD */
+.expectation-card:last-child {
+    
+    grid-column: 1 / -1;
+
+}
+
+
+/* =============================================== */
+/* ====== ESTILOS DA SEÇÃO 9: CUSTO DA EQUIPE ====== */
+/* =============================================== */
+
+.team-cost-section {
+    padding: 150px 0;
+    background-color: var(--color-background-box); /* Usando sua cor de fundo clara */
+}
+
+.team-cost-section .section-title,
+.team-cost-section .section-subtitle {
+    text-align: center;
+    color: var(--color-background-box-dark); /* Sua cor de texto para fundos claros */
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.team-cost-section .section-title {
+    font-weight: 700;
+}
+
+.team-cost-section .highlight-title {
+    color: var(--color-secundary-tittle); /* Sua cor de destaque roxa */
+}
+
+.team-cost-section .section-subtitle {
+    font-size: 24px;
+    margin-top: -30px;
+    margin-bottom: 50px;
+}
+
+.professionals-container {
+    display: flex;
+    justify-content: center; /* Centraliza os cards no container */
+    gap: 30px; /* Espaço entre os cards */
+    flex-wrap: wrap; /* Permite que os cards quebrem para a linha de baixo em telas menores */
+    align-items: flex-start; /* Alinha os cards pelo topo */
+}
+
+.professional-card {
+    flex-basis: 190px; /* Define uma largura base para cada card */
+    flex-grow: 1; /* Permit e que os cards cresçam para preencher o espaço */
+    max-width: 220px; /* Limita a largura máxima */
+    text-align: center;
+}
+
+.professional-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary); /* Cor do SVG, caso ele não tenha cor própria */
+}
+
+.professional-icon img {
+    width: 70px;
+    height: 70px;
+}
+
+.professional-name {
+    color: #383838;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.professional-description {
+    color: #444444; /* Cinza escuro para a descrição */
+    font-size: 13px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    min-height: 40px; /* Define uma altura mínima para alinhar os preços */
+}
+
+.professional-price {
+    color: var(--color-secundary-tittle);
+    font-weight: 900;
+    font-size: 18px;
+   
+}
+
+.total-summary {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-box-claro);
+}
+
+
+/* =============================================== */
+/* ====== ESTILOS DA SEÇÃO 10: SOLUÇÃO FINAL ======= */
+/* =============================================== */
+
+.final-solution-section {
+    padding: 100px 0;
+    background: var(--color-background) url('../assets/image/background-hero.svg') no-repeat center top / cover;
+    /* Reutilizando o gradiente do hero para um visual coeso */
+}
+
+.solution-card {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--color-background-box-dark);
+    border: 1px solid var(--color-secundary-tittle);
+    border-radius: 16px;
+    padding: 70px;
+    text-align: center;
+    box-shadow: 0 20px 100px rgba(0, 0, 0, 0.4);
+}
+
+.solution-title {
+    color: var(--color-primary);
+    font-size: 36px;
+    margin-bottom: 30px;
+    font-weight: 900;
+}
+
+.solution-benefits {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 40px;
+    display: inline-block; /* Faz a lista se ajustar ao conteúdo */
+    text-align: left;
+    margin-left: 50px;
+}
+
+.solution-benefits li {
+    color: var(--color-sub-color);
+    font-size: 20px;
+    margin-bottom: 16px;
+    padding-left: 32px;
+    position: relative;
+    padding: 5px;
+}
+
+.solution-benefits li::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    background-color:var(--color-secundary-tittle);
+    -webkit-mask-image: url('../assets/icons/check.svg');
+    mask-image: url('../assets/icons/check.svg');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.cta-button-final {
+    display: inline-block;
+    background-image: var(--gradient-button); /* Seu gradiente de botão verde */
+    color: var(--color-primary);
+    border: none;
+    padding: 20px 60px;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+}
+
+.cta-button-final:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 208, 55, 0.301);
+}
+
+
+
+/* =============================================== */
+/* ============ ESTILOS DA SEÇÃO 10: FAQ =========== */
+/* =============================================== */
+
+.faq-section {
+    padding: 70px 0;
+    background-color: var(--color-background-box-dark);
+}
+
+.faq-section .section-title {
+    text-align: center;
+    color: var(--color-primary);
+    margin-bottom: 60px;
+}
+
+.faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background-color: var(--color-box-claro);
+    border: 1px solid rgba(186, 80, 212, 0.2);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    transition: border-color 0.3s ease;
+}
+
+/* Quando o <details> está aberto, a borda fica mais forte */
+.faq-item[open] {
+    border-color: var(--color-secundary-tittle);
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* Remove a setinha padrão do navegador */
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+.faq-question {
+    list-style: none;
+}
+
+/* Criando nosso ícone customizado de "+" */
+.faq-question::after {
+    content: '+';
+    font-size: 32px;
+    color: var(--color-secundary-tittle);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    margin-left: 24px;
+}
+
+/* Quando o <details> está aberto, o "+" vira um "x" (girando 45 graus) */
+.faq-item[open] .faq-question::after {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    padding: 0 24px 24px 24px; /* 0 em cima, pois já tem no summary */
+    color: var(--color-sub-color);
+    line-height: 1.7;
+    text-align: left;
+}
+
+.faq-answer p {
+    margin: 15px;
+}
+/* Estilos para a lista dentro da resposta */
+.faq-answer ul {
+    list-style-position: inside;
+}
+
+
+
+/* =============================================== */
+/* ================ ESTILOS DO RODAPÉ ============== */
+/* =============================================== */
+
+.site-footer {
+    padding: 40px 0;
+    background-color: var(--color-background);
+    border-top: 1px solid rgba(186, 80, 212, 0.2);
+}
+
+.site-footer p {
+    text-align: center;
+    color: var(--color-sub-color);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =============================================== */
+/* ====== ESTILOS DA PÁGINA DE OBRIGADO =========== */
+/* =============================================== */
+
+.thank-you-page {
+    background-image: url('../assets/image/background-hero.svg');
+    background-color: var(--color-background);   
+    background-size: cover;          /* Cobre toda a área da seção */
+    background-position: center top; /* Alinha o SVG no centro horizontal e no topo vertical */
+    background-repeat: no-repeat;    /* Garante que o gradiente não se repita */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: var(--color-background);
+}
+
+.thank-you-top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--gradient-main); /* Usando seu gradiente roxo */
+    padding: 20px;
+    text-align: center;
+}
+
+.thank-you-top-bar p {
+    color: var(--color-primary);
+    font-weight: 600;
+    margin: 0;
+}
+
+.thank-you-content {
+    max-width: 800px;
+    text-align: center;
+}
+
+.thank-you-title {
+    color: var(--color-primary);
+    font-size: 36px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    font-weight: 400;
+}
+
+.thank-you-details {
+    color: var(--color-background-box);
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+.thank-you-details strong {
+    color: var(--color-secundary-tittle);
+}
+
+/* Ajustes no botão final para incluir o ícone */
+.thank-you-content .cta-button-final {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+
+    
+}
+.thank-you-content .cta-button-final img {
+    width: 30px;
+    height: 30px;
+    filter: invert(1); /* Inverte a cor para ficar branco */
+            
+}
+
+/* ========= BOTÃO FLUTUANTE DO WHATSAPP ========= */
+/* =============================================== */
+
+.whatsapp-float-button {
+    position: fixed; /* A MÁGICA: Fica fixo na tela */
+    bottom: 30px;    /* 30px de distância do rodapé */
+    right: 30px;     /* 30px de distância da lateral */
+    z-index: 1000;   /* Garante que ele fique na frente de tudo */
+
+    /* Estilos Visuais */
+    width: 60px;
+    height: 60px;
+    background-color: #25D366; /* Cor oficial do WhatsApp */
+    color: #FFF;
+    border-radius: 50%; /* Deixa o botão perfeitamente redondo */
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
+
+    /* Alinhamento do ícone SVG no centro */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Animações */
+    transition: transform 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-float-button:hover {
+    transform: scale(1.1); /* Aumenta um pouco ao passar o mouse */
+    animation-play-state: paused; /* Pausa a animação de pulso */
+}
+
+/* Animação de pulso para chamar atenção */
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =============================================== */
+/* ====== ANIMAÇÕES DE REVELAR AO ROLAR (SCROLL) === */
+/* =============================================== */
+
+/* 
+  O estado inicial de todo elemento que queremos animar.
+  Ele começa invisível (opacity: 0) e um pouco para baixo (translateY).
+*/
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Animação suave */
+}
+
+/* 
+  A classe que o JavaScript vai adicionar quando o elemento
+  estiver visível na tela.
+*/
+.reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 
+  Classes de "delay" (atraso) opcionais para um efeito escalonado.
+  Isso faz com que os elementos apareçam um após o outro.
+*/
+.reveal-delay-1 { transition-delay: 0.2s; }
+.reveal-delay-2 { transition-delay: 0.4s; }
+.reveal-delay-3 { transition-delay: 0.6s; }
+.reveal-delay-4 { transition-delay: 0.8s; }
+.reveal-delay-5 { transition-delay: 1s; }
+
+
+
+
+
+
+
+
+
+/* =============================================== */
+@keyframes floatAnimation {
+    /* Ponto de partida da animação */
+    0% {
+        transform: translateY(-50%);
+    }
+
+    /* Metade da animação: o ponto mais alto da flutuação */
+    50% {
+        transform: translateY(-50%) translateY(-20px); /* Move 20px para CIMA */
+    }
+
+    /* Ponto final: volta à posição original para um loop perfeito */
+    100% {
+        transform: translateY(-50%);
+    }
+}
+
+
+/* =============================================== */
+/* =============================================== */
+/* =========== REGRAS DE RESPONSIVIDADE ============ */
+/* =============================================== */
+/* =============================================== */
+
+
+/* =============================================== */
+/* ======== TABLETS (até 1024px de largura) ======== */
+/* =============================================== */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 90%;
+    }
+
+    /* Ajuste na seção sticky para dar mais espaço */
+    .sticky-container {
+        gap: 40px;
+    }
+    .sticky-title {
+        font-size: 32px;
+    }
+
+    /* Ajuste na grade de sintomas */
+    .symptoms-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas em vez de 3 */
+    }
+
+    /* Ajuste na grade de abordagem */
+    .approach-grid {
+        grid-template-columns: 1fr; /* 1 coluna */
+    }
+}
+
+
+/* =============================================== */
+/* ======= CELULARES (até 768px de largura) ======== */
+/* =============================================== */
+@media (max-width: 768px) {
+    /* --- AJUSTES GLOBAIS --- */
+    body {
+        text-align: left; /* Alinhamento padrão à esquerda para mobile */
+        overflow-x: hidden; 
+    }
+
+    .container {
+        /* Aumentamos o padding horizontal para evitar que o conteúdo toque as bordas */
+        padding: 0 24px;
+    }
+
+    .section-title {
+        font-size: 30px;
+        text-align: center; /* Centraliza títulos de seção */
+    }
+    .section-subtitle {
+        font-size: 12px;
+        text-align: center;
+    }
+
+    /* --- Seção HERO --- */
+    .hero {
+        padding: 80px 0;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+    .hero-subtitle {
+        font-size: 18px;
+    }
+    .hero-text {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+    .cta-button {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+
+     
+
+    /* --- Seção 1: FORMULÁRIO DE CONTATO --- */
+    .form-section {
+        padding: 40px 20px;
+    }
+    .form-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+    .submit-button-container .cta-button {
+        padding: 14px 24px;
+        font-size: 14px;
+    }
+
+
+    /* --- Seção 2: AGITAÇÃO DO PROBLEMA (Layout Sobreposto) --- */
+    .problem-layout {
+        /* Desfazemos o layout de sobreposição que só funciona em desktop */
+        position: relative;
+        display: block; /* Vira um layout de blocos verticais */
+        min-height: auto;
+    }
+    .problem-image {
+        position: relative;
+        transform: none;
+        width: 100%; /* Imagem ocupa toda a largura */
+        max-width: 400px;
+        margin: 0 auto 10px auto;
+        opacity: 1;
+        left: 0;
+        animation: none;
+    
+  
+}
+    .problem-content {
+        width: 100%;
+        padding: 24px;
+        backdrop-filter: none; /* Remove o desfoque que é pesado para mobile */
+        background-color: rgba(14, 0, 16, 0.8); /* Fundo um pouco mais sólido */
+        text-align: center;
+    }
+    .problem-content p {
+        text-align: center;
+    }
+
+    /* --- Seção 3: ESTUDO DE CASO --- */
+    .numbers-box ul {
+        flex-direction: column; /* A MÁGICA: Empilha os itens verticalmente */
+        align-items: flex-start; /* Alinha os itens à esquerda do box */
+        gap: 20px;
+        padding-left: 30px;             /* Reduz o espaçamento para o layout vertical */
+    }
+
+    .numbers-box ul li {
+        text-align: left;
+        width: 100%; /* Garante que cada item ocupe a largura total */
+    }
+    
+    .two-columns-layout {
+        flex-direction: column; /* Empilha os cards */
+    }
+
+    /* --- Seção 4: SINTOMAS --- */
+    .symptoms-grid {
+        grid-template-columns: 1fr; /* 1 coluna */
+    }
+    .symptom-card {
+        text-align: center;
+    }
+    .symptom-card p {
+        text-align: left;
+    }
+    .methodology-steps {
+        flex-direction: column;
+    }
+
+
+    .methodology-container .section-title   {
+        font-size: 28px;
+    }
+
+    /* --- Seção 7: METODOLOGIA STICKY (SIMPLIFICAÇÃO TOTAL) --- */
+    /* O efeito sticky lado a lado não funciona em telas estreitas. */
+    /* A melhor prática é criar uma experiência mobile simples e clara. */
+     .methodology-section-v3 {
+        padding-bottom: 30px; /* Reduzimos o padding do desktop para mobile */
+    }
+    .sticky-container {
+        flex-direction: column; /* Empilha o título e os cards */
+    }
+    .sticky-title-column {
+        height: auto;
+    }
+    .sticky-title {
+       position: static; /* Remove o efeito "sticky" */
+        text-align: center;
+        margin-top: -80px;
+        margin-bottom: 40px;
+        font-size: 32px;
+    }
+
+     .sticky-card-v3 {
+        position: static; /* Remove o efeito "sticky" */
+        flex-direction: column; /* Empilha o ícone e o conteúdo */
+        align-items: center; /* Centraliza o conteúdo no card */
+        margin-bottom: 20px;
+        filter: none; /* Remove desfoque/foco */
+        opacity: 1;
+        transform: none;
+        padding: 30px 20px; /* Ajusta o padding do card para mobile */
+    }
+    .sticky-card-v3 .card-icon {
+        width: 80px; height: 80px; /* Reduz o tamanho do ícone */
+        margin-bottom: -10px;
+    }
+    .sticky-card-v3 .card-icon img {
+        width: 50px; height: 50px;
+    }
+    .sticky-card-v3 .card-title {
+        font-size: 24px; /* Ajusta tamanho do título do card */
+        text-align: center;
+    }
+    .sticky-card-v3 .card-content {
+        /* Garante que o texto esteja centralizado ou justificado */
+        display: block; /* Volta para layout de bloco normal */
+        text-align: center;
+    }
+    
+
+
+
+    /* --- Seção 6: COMPARAÇÃO --- */
+    .comparison-grid {
+        grid-template-columns: 1fr; /* 1 coluna */
+    }
+    .approach-grid {
+        gap: 24px;
+    }
+    .approach-grid p {
+        text-align: left;
+    }
+    
+    /* --- Seção 8: EXPECTATIVAS --- */
+    .expectations-grid {
+        grid-template-columns: 1fr; /* 1 coluna */
+        gap: 20px; /* Espaço entre os cards */
+        
+    }
+
+    /* --- Seção 9: CUSTO DA EQUIPE --- */
+    .professionals-container {
+        flex-direction: column;
+        align-items: center; /* Centraliza os cards */
+    }
+    .professional-card {
+        max-width: 300px;
+    }
+    .professional-description {
+        min-height: auto; /* Remove altura mínima */
+    }
+
+
+    /* --- Seção 10: NOSSA SOLUÇÃO COMPLETA (FINAL) --- */
+    .solution-card {
+        padding: 40px 20px; /* Reduz o padding para que o card caiba na tela */
+        border-radius: 16px; /* Ajusta o arredondamento */
+    }
+    .solution-title {
+        font-size: 32px; /* Ajusta tamanho do título */
+    }
+    .solution-benefits {
+        /* Garante que a lista de benefícios não cause overflow */
+        max-width: 100%;
+        padding-left: 0;
+        text-align: left;
+    }
+    .cta-button-final {
+        font-size: 16px; /* Ajusta tamanho do botão */
+        padding: 16px 32px;
+    }
+
+    /* --- Seção 10: FAQ --- */
+    .faq-question {
+        font-size: 18px;
+    }
+
+    /* --- PÁGINA DE OBRIGADO --- */
+    .thank-you-page {
+        padding: 40px 20px; /* Reduz o padding para telas menores */
+        text-align: center;
+    }
+    .thank-you-title {
+        font-size: 32px;
+    }
+    .comparison-grid, .expectations-grid {
+        grid-template-columns: 1fr;
+    }
+    .team-cost-section .section-subtitle {
+        font-size: 16px;
+    }
+    .professionals-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+}
+
+
+
+
+
+
+
